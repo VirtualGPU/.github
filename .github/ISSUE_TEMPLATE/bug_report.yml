@@ -1,0 +1,80 @@
+name: Bug report
+description: Something is broken, or a prediction is wrong next to real hardware
+labels: [bug]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. A maintainer reads every issue, even when there is no reply right away.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug. For a wrong prediction, give what VirtualGPU said and what the GPU measured.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command or code you ran, as short as you can make it.
+      placeholder: |
+        virtualgpu autotune --kernel my_module:matmul --shape 2048 8192 4096 --profile rtx4070
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: VirtualGPU version
+      description: Run `python -c "import virtualgpu; print(virtualgpu.__version__)"`.
+      placeholder: "e.g. 0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: profile
+    attributes:
+      label: GPU profile
+      description: The bundled profile name or the file you used.
+      placeholder: "e.g. rtx4070"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS (native Linux or WSL2), Python version, Triton version, and the real GPU and driver if one was involved.
+      placeholder: |
+        Ubuntu 24.04 on WSL2, Python 3.12, Triton 3.9.0, RTX 4070 with driver 610.88
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error, traceback or report JSON. This is shown as code, so no backticks needed.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: The kernel source if you can share it, or links that might help.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched open and closed issues and this is not a duplicate
+          required: true
+        - label: I am on the latest version, or I said which version I am on
+          required: true

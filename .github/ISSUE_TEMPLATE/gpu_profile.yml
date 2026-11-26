@@ -1,0 +1,41 @@
+name: GPU profile
+description: Offer a profile for a GPU, or ask for one
+labels: [gpu-profile]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A profile lets everyone tune kernels for that GPU without owning it. If you can run the suite, follow [contributing a profile](https://github.com/VirtualGPU/VirtualGPU/blob/main/docs/guides/contributing-a-profile.md) and open a pull request. Use this form to offer one or to ask for a GPU.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - "I measured a profile and will open a pull request"
+        - "I have this GPU and need help measuring it"
+        - "I want a profile for this GPU"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: Model and architecture.
+      placeholder: "e.g. NVIDIA H100 SXM, sm_90"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS (native Linux or WSL2), driver, CUDA toolkit, and whether clocks can be locked.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Collector output, errors, or why this GPU matters to you.
+      render: text
+    validations:
+      required: false
